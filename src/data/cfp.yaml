@@ -1,82 +1,174 @@
 # =============================================================================
-# CALL FOR PARTICIPATION, IMPORTANT DATES, SUBMISSION FORM & ACCEPTED PAPERS
+# CALL FOR PARTICIPATION, SUBMISSION GUIDELINES, FAQS, DATES & ACCEPTED WORKS
 #
 # To activate submissions later, edit `submission` below:
 #   - status: "coming_soon"   -> shows the placeholder notice
 #   - status: "external_link" -> shows a button linking to `externalUrl`
 #   - status: "embed"         -> embeds `embedUrl` (Google Form, Tally, etc.)
+#
+# To activate the Community Discord link, set `discord.inviteUrl` below.
 # =============================================================================
 
 kicker: Call for participation
 heading: Join us in Pittsburgh
 lede: >-
-  Content Credentials, watermarking, fingerprinting, and media forensics can
-  provide strong provenance evidence. But what should people actually see,
-  understand, and do with it? We invite researchers and practitioners from HCI,
-  usable security, forensics, journalism, standards, accessibility, policy, and
-  Global South communities.
+  Content Credentials, watermarking, cryptographic signatures, and media
+  forensics can provide strong provenance signals—but what happens across the
+  entire interaction process, from unseen technical metadata to what people
+  actually see, understand, and act on? We invite researchers and practitioners
+  across HCI, usable security, forensics, journalism, policy, standards,
+  accessibility, and creative practice.
 
-formatsHeading: We welcome
+formatsHeading: Submission tracks
+formatsIntro: >-
+  We accept two submission formats. Choose the track that best fits your work
+  and perspective.
 formats:
-  - title: 2–4 page position papers
+  - title: Position papers
+    lengthBadge: 2–4 pages (excl. references)
     description: >-
-      design cases, empirical findings, deployment reflections, or provocations
-  - title: 1-page practice statements
+      Design cases, empirical findings, deployment reflections, prototypes, or
+      provocations exploring provenance across technical and human-facing stages.
+    audience: Ideal for academic & non-academic researchers, students, and R&D teams.
+  - title: Practice statements
+    lengthBadge: 1 page (excl. references)
     description: >-
-      from journalists, fact-checkers, creators, platform and standards
-      practitioners
+      Focused frontline accounts describing a real-world provenance challenge,
+      workflow constraint, or policy/standards tension—no formal user study required.
+    audience: Ideal for journalists, fact-checkers, creators, platform, civil society, and policy practitioners.
 
-templateNote:
-  prefix: "Use the "
-  linkText: ACM single-column format
-  linkUrl: https://www.acm.org/publications/taps/word-template-workflow
-  suffix: >-
-    . Name a concrete provenance problem, the people affected, and at least one
-    design or evaluation question.
+submissionPrompt: >-
+  In either track, clearly name a **concrete provenance problem**, the **people
+  affected**, and at least one **design or evaluation question** you want to
+  explore with the group.
 
-posterNote: >-
-  **Accompanying poster:** Accepted submission must be accompanied by a poster
-  visually summarizing the core provenance problem, affected stakeholders, and
-  key design or evaluation question. Posters will be featured during the
-  workshop's gallery walk and small-group discussions (detailed poster
-  formatting and upload specifications will be shared with the submission
-  portal).
+formatting:
+  heading: Formatting & templates
+  summary: >-
+    Prepare your submission as a **single-column PDF** using the ACM Master
+    Article Submission Template (following CHI 2027 Extended Abstracts).
+  templates:
+    - label: Overleaf (LaTeX)
+      detail: Use sigconf-authordraft.tex with \documentclass[manuscript]{acmart}
+      url: https://www.overleaf.com/latex/templates/acm-conference-proceedings-primary-article-template/wbvnghjbzwpc
+    - label: Microsoft Word
+      detail: Official ACM single-column submission template (.docx)
+      url: https://www.acm.org/publications/taps/word-template-workflow
+    - label: CHI 2027 Format Guide
+      detail: Official single-column formatting & accessibility tips
+      url: https://chi2027.acm.org/chi-publication-formats/
+  rules:
+    - "**Not anonymous:** Include all author names and affiliations. Selection balances submission quality with cohort diversity across disciplines, sectors, and career stages."
+    - "**Excluded from page limit:** References, the required AI Usage & Provenance Disclosure section, and any optional appendix do not count toward your 1-page or 2–4 page limit."
+    - "**Optional appendix / supplementary material:** You may attach a separate PDF appendix or link to external materials (e.g., code, prototypes). Reviewers are not required to read appendices, so your main submission must stand on its own."
+    - "**Practitioner-friendly note:** Track 2 (1-page practice statement) authors outside academia are encouraged to use the Word template above, or a clean single-column 1-page PDF if the template is a barrier."
 
-topicsHeading: Topics include
+aiPolicy:
+  heading: AI usage & provenance disclosure
+  badge: Required · Excl. from page limit
+  summary: >-
+    Because this workshop is about content provenance, we ask every submission
+    to model transparent provenance practice by including a brief **AI Usage &
+    Provenance Disclosure** section (2–4 sentences) at the end of the paper,
+    before or after the references.
+  points:
+    - "**Transparency, not a penalty:** Responsible use of generative AI tools is permitted and will not negatively affect review decisions."
+    - "**What to disclose:** Describe any use of generative AI in conducting the work or creating artifacts (e.g., code, data, synthetic examples, prototypes, figures—mandatory under ACM policy) and any substantive use in writing or editing. If none was used, simply state: *\"No generative AI tools were used in preparing this work.\"*"
+    - "**Human accountability:** Following ACM policy, generative AI systems cannot be listed as authors. Human authors remain fully responsible for the accuracy of all claims, citations, figures, and code."
+  policyLinkText: Read ACM Policy on Authorship (May 2026)
+  policyLinkUrl: https://www.acm.org/publications/policies/new-acm-policy-on-authorship
+
+topicsHeading: Topics of interest
 topics:
-  - Communicating provenance across social feeds and verification views
+  - End-to-end provenance interaction—from unseen signals (watermarks, signatures, forensics) to human-facing interfaces
+  - Communicating provenance across social feeds, messaging apps, and verification views
   - Representing AI generation, editing histories, source identity, and uncertainty
-  - Designing for missing credentials and conflicting signals
+  - Designing for missing credentials, stripped metadata, and conflicting signals
   - Evaluating comprehension, calibrated trust, actionability, accessibility, and cross-cultural validity
-  - Privacy risks of provenance for journalists, documenters, and survivors
-  - Provenance on older devices, low bandwidth, and in messaging apps
+  - Privacy and safety risks of provenance for journalists, documenters, and survivors
+  - Provenance on older devices, low-bandwidth connections, and resource-constrained environments
 
-reviewPolicy: >-
-  At least two organizers review each submission. Accepted work is shared
-  **non-archivally** on this website with author permission (OSF optional). At
-  least one author of each accepted submission must attend, and all
-  participants must register for the workshop and at least one day of CHI 2027.
+reviewSection:
+  heading: Review, selection & archival status
+  points:
+    - "**Peer review & cohort curation:** At least two organizers review each submission. To build a lively room of **25–40 participants**, we curate for both submission quality and balanced representation across academia, industry, journalism, civil society, policy, and career stages (using the brief background questions in the submission form)."
+    - "**Non-archival (Accepted Works Archive):** Submissions will **not** be published in the ACM Digital Library or CHI 2027 proceedings, so authors keep full rights to extend and submit their work to archival venues (e.g., CHI, CSCW, SOUPS, S&P). With author permission, accepted works are hosted in our website's **Accepted Works Archive** (OSF/arXiv cross-posting optional)."
+    - "**In-person attendance at CHI 2027:** CHI 2027 workshops are **in-person only** in Pittsburgh and open to all registered CHI attendees, with **prioritized seating for authors of accepted submissions**. At least one author of each accepted submission must attend and register for CHI 2027."
+
+postAcceptance:
+  heading: After acceptance
+  intro: >-
+    You do **not** need to prepare a poster, slides, or web demo to submit. Once
+    accepted, authors prepare the following materials to spark hands-on
+    engagement in the workshop room and enrich the online archive:
+  items:
+    - icon: poster
+      title: Poster (digital archive + printed in-room display)
+      badge: Required after acceptance
+      body: >-
+        Submit a digital poster PDF summarizing your provenance problem,
+        affected people, and design or evaluation question for the Accepted
+        Works Archive, and bring a printed copy to display on the workshop room
+        walls (taped/pinned—CHI 2027 workshop rooms do not provide freestanding
+        poster boards; exact print dimensions will be confirmed upon acceptance).
+    - icon: interactive
+      title: Optional archive companion (Slides or Interactive HTML + CSS + JS)
+      badge: Optional
+      body: >-
+        Alongside your paper and poster, you may optionally share either a
+        **slide deck (PDF)** or a **self-contained interactive web artifact**
+        (`.zip` with `index.html` + local CSS/JS/assets, or a single `.html`
+        file, max 10 MB, static client-side only, relative paths, no external
+        trackers) so visitors can try your provenance UI, disclosure mockup, or
+        failure-mode walkthrough directly in the archive.
+    - icon: lightning
+      title: Lightning talks
+      badge: By invitation (~5 works)
+      body: >-
+        A small set of accepted submissions (~5) will receive an extra
+        invitation to give a 4-minute lightning talk during the opening session
+        to frame key tensions across the room, while all accepted works are
+        featured in the poster gallery walk and discussions.
+
+discord:
+  heading: Community Discord
+  description: >-
+    Join our open workshop Discord server to connect with others working on
+    human-centered content provenance, share papers and tools, and continue
+    conversations before and after CHI 2027.
+  note: >-
+    Open to all interested researchers and practitioners. Active workshop
+    working channels and session materials will be restricted to registered
+    workshop participants for the duration of the workshop.
+  buttonLabel: Join Community Discord
+  inviteUrl: https://discord.gg/cR4QuJRtaz
 
 datesHeading: Important dates
-datesTimezoneNote: All deadlines are Anywhere on Earth (AoE).
+datesTimezoneNote: >-
+  All deadlines are Anywhere on Earth (AoE). Dates marked *tentative* align with
+  the CHI 2027 Workshops schedule and will be finalized when the submission form
+  opens.
 dates:
-  - label: Website and call live
+  - label: Website & call live
     date: 17 Dec 2026
     tba: false
   - label: Submission deadline
-    date: TBA
+    date: 11 Feb 2027
     tba: true
-  - label: Notification
-    date: TBA
+  - label: Acceptance notification
+    date: 25 Feb 2027
     tba: true
-  - label: Posters, videos/slides & survey due
-    date: TBA
+  - label: CHI 2027 registration deadline
+    date: 4 Mar 2027
+    tba: false
+  - label: Posters, companions & survey due
+    date: 23 Apr 2027
     tba: true
   - label: Workshop at CHI 2027
     date: 10–14 May 2027 (day TBA)
     tba: true
-  - label: Report published
-    date: within 6 weeks
+  - label: Workshop report published
+    date: Within 6 weeks
     tba: false
 
 # Switch `status` to "external_link" or "embed" when submissions open.
@@ -84,25 +176,104 @@ submission:
   status: coming_soon
   heading: Submit your work
   description: >-
-    Submissions open soon. Once the portal or form is ready, it will appear
-    right here.
-  buttonLabel: Submission link (coming soon)
+    Submissions will be collected via Google Form (including a few brief
+    background questions to help us curate a balanced cohort). Once the form is
+    live, it will appear right here.
+  buttonLabel: Submission form (coming soon)
   externalUrl: ""
   # For status: "embed", paste an iframe-ready URL (e.g., Google Forms ".../viewform?embedded=true" or Tally embed URL).
   embedUrl: ""
   embedTitle: CHI 2027 Provenance Workshop Submission Form
   embedHeight: 760
 
+faqs:
+  kicker: Frequently asked questions
+  heading: Submission & participation FAQs
+  intro: >-
+    Quick answers on templates, page counts, AI disclosure, posters, and the
+    online archive. Have another question? Reach out via the Contact page.
+  items:
+    - question: Do references, the AI Usage section, or appendices count toward the page limit?
+      answer: >-
+        **No.** References, the required AI Usage & Provenance Disclosure
+        section, and any optional appendix are all excluded from the 2–4 page
+        limit (Position Papers) and the 1-page limit (Practice Statements),
+        consistent with CHI 2027 Extended Abstracts.
+    - question: Should my submission be anonymized?
+      answer: >-
+        **No.** Please include author names and affiliations. Unlike CHI
+        archival papers or posters, workshop submissions are not anonymized so
+        organizers can curate a balanced, interdisciplinary group of 25–40
+        participants across academia, industry, journalism, policy, civil
+        society, and career stages.
+    - question: Will accepted submissions be published in the CHI 2027 proceedings or ACM Digital Library?
+      answer: >-
+        **No.** Accepted submissions are **non-archival** and will not appear in
+        the ACM Digital Library or official CHI proceedings. With author
+        permission, we host accepted papers, posters, and optional companions in
+        the **Accepted Works Archive** on this website so participants can read
+        ahead and reference the community's ideas—while authors remain free to
+        develop and submit extended versions to archival venues.
+    - question: What should I include in the AI Usage & Provenance Disclosure section?
+      answer: >-
+        Include a short 2–4 sentence note at the end of your manuscript stating
+        whether generative AI tools were used in your research/artifacts (e.g.,
+        code, data, prototypes, synthetic media, figures) or in writing/editing,
+        and confirming that human authors verified all claims and citations. If
+        you did not use generative AI, write: *"No generative AI tools were used
+        in preparing this work."* Disclosure is for transparency and will not
+        penalize your review.
+    - question: Do I need a poster or interactive web demo ready by the submission deadline?
+      answer: >-
+        **No.** For the initial deadline, you only submit your PDF manuscript
+        (and optional appendix) via the Google Form. Posters and optional slides
+        or interactive HTML + CSS + JS companions are collected **after
+        acceptance** ahead of the workshop.
+    - question: How will printed posters be displayed in the workshop room?
+      answer: >-
+        CHI 2027 workshop rooms do not provide freestanding poster boards, so we
+        will tape or pin printed posters directly to the room walls during the
+        gallery walk and small-group sessions (and also display every poster
+        digitally in the website archive). We will confirm exact recommended
+        print dimensions with accepted authors once room details are finalized.
+    - question: What are the technical guidelines for the optional HTML + CSS + JS archive companion?
+      answer: >-
+        Keep it **self-contained and static**: submit either a single `.html`
+        file or a `.zip` folder containing `index.html` plus local CSS, JS, and
+        media assets (≤ 10 MB total) using relative paths. No backend server,
+        external tracking/analytics, or login walls. Your static poster PDF
+        serves as an accessible fallback, and we encourage keyboard-accessible
+        controls and alt text. Prefer not to build a web demo? You can share a
+        **PDF slide deck** instead, or just your paper and poster.
+    - question: Can I attend remotely, or attend without submitting a paper?
+      answer: >-
+        Per CHI 2027 policy, all workshops are **in-person only** in Pittsburgh.
+        CHI 2027 workshops are open to all registered conference attendees, with
+        **prioritized seating for authors of accepted submissions**. If you
+        cannot attend in person, you are still welcome to join our open
+        Community Discord and browse the public Accepted Works Archive and
+        post-workshop report.
+    - question: Who can join the Community Discord?
+      answer: >-
+        **Anyone** interested in human-centered content provenance is welcome to
+        join the general community channels. Dedicated active workshop channels
+        and working session boards will be limited to workshop participants for
+        the duration of the workshop.
+
 # Set `published: true` and list accepted papers after notification!
 acceptedPapers:
   published: false
-  heading: Accepted papers & practice statements
+  heading: Accepted works archive
   intro: >-
-    Accepted submissions will be published here non-archivally with author
-    permission after notification.
+    Accepted position papers, practice statements, posters, and optional slides
+    or interactive web companions will be published here non-archivally with
+    author permission after notification.
   papers: []
   # Example entry:
   # - title: "Designing for Missing Provenance in Encrypted Messaging"
   #   authors: "Jane Doe, John Smith"
   #   type: "Position paper"
   #   pdfUrl: "/assets/papers/example.pdf"
+  #   posterUrl: "/assets/posters/example-poster.pdf"
+  #   slidesUrl: "/assets/slides/example-slides.pdf"
+  #   interactiveUrl: "/archive/example-demo/"

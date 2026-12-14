@@ -225,8 +225,8 @@ questions:
       name: Plurality
       question: >-
         How should interfaces adapt to role and expertise, abilities and access
-        needs, and cultural, linguistic, and infrastructural context, including
-        the Global South?
+        needs, and cultural, linguistic, and infrastructural contexts—including
+        low-bandwidth and resource-constrained environments?
     - id: RQ5
       name: Evaluation
       question: >-
