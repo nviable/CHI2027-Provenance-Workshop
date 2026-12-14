@@ -24,12 +24,14 @@ formatsIntro: >-
   We accept two submission formats. Choose the track that best fits your work
   and perspective.
 formats:
-  - title: Position papers
+  - title: Position papers & early research
     lengthBadge: 2–4 pages (excl. references)
     description: >-
-      Design cases, empirical findings, deployment reflections, prototypes, or
-      provocations exploring provenance across technical and human-facing stages.
-    audience: Ideal for academic & non-academic researchers, students, and R&D teams.
+      Works-in-progress, pilot studies, early prototypes, dissertation or thesis
+      directions, design cases, deployment reflections, or provocations.
+      Completed evaluations are not required—formative findings and nascent
+      ideas are warmly welcomed.
+    audience: Ideal for students, academic & non-academic researchers, and R&D teams.
   - title: Practice statements
     lengthBadge: 1 page (excl. references)
     description: >-
@@ -193,12 +195,20 @@ faqs:
     Quick answers on templates, page counts, AI disclosure, posters, and the
     online archive. Have another question? Reach out via the Contact page.
   items:
+    - question: Can students submit early research or work-in-progress without a completed study?
+      answer: >-
+        **Yes—we warmly encourage it.** Track 1 (*Position Papers & Early
+        Research*, 2–4 pages) welcomes works-in-progress, pilot studies,
+        formative interviews, early prototypes, and dissertation or thesis
+        directions. Completed evaluations are not required, and because the
+        workshop is non-archival, you can gather feedback in Pittsburgh and
+        still submit your finished study to archival venues later.
     - question: Do references, the AI Usage section, or appendices count toward the page limit?
       answer: >-
         **No.** References, the required AI Usage & Provenance Disclosure
         section, and any optional appendix are all excluded from the 2–4 page
-        limit (Position Papers) and the 1-page limit (Practice Statements),
-        consistent with CHI 2027 Extended Abstracts.
+        limit (Position Papers & Early Research) and the 1-page limit (Practice
+        Statements), consistent with CHI 2027 Extended Abstracts.
     - question: Should my submission be anonymized?
       answer: >-
         **No.** Please include author names and affiliations. Unlike CHI
