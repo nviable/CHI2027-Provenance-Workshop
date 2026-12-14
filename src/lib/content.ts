@@ -104,12 +104,15 @@ const homeSchema = z.object({
     ),
     summaryPrefix: z.string().min(1),
   }),
-  findings: z.array(
-    z.object({
-      title: z.string().min(1),
-      body: z.string().min(1),
-    }),
-  ),
+  themes: z.object({
+    heading: z.string().min(1),
+    items: z.array(
+      z.object({
+        title: z.string().min(1),
+        body: z.string().min(1),
+      }),
+    ),
+  }),
   gallery: z.object({
     kicker: z.string().min(1),
     heading: z.string().min(1),
@@ -119,14 +122,6 @@ const homeSchema = z.object({
         id: z.enum(['social', 'messaging', 'news', 'factcheck']),
         title: z.string().min(1),
         description: z.string().min(1),
-      }),
-    ),
-    figures: z.array(
-      z.object({
-        src: z.string().min(1),
-        label: z.string().min(1),
-        caption: z.string().min(1),
-        alt: z.string().min(1),
       }),
     ),
   }),
@@ -154,6 +149,8 @@ const cfpSchema = z.object({
   kicker: z.string().min(1),
   heading: z.string().min(1),
   lede: z.string().min(1),
+  deadlineIso: z.string().min(1),
+  deadlineLabel: z.string().min(1),
   formatsHeading: z.string().min(1),
   formatsIntro: z.string().min(1),
   formats: z.array(
@@ -165,9 +162,10 @@ const cfpSchema = z.object({
     }),
   ),
   submissionPrompt: z.string().min(1),
-  formatting: z.object({
+  topicsHeading: z.string().min(1),
+  topics: z.array(z.string().min(1)),
+  guidelines: z.object({
     heading: z.string().min(1),
-    summary: z.string().min(1),
     templates: z.array(
       z.object({
         label: z.string().min(1),
@@ -175,21 +173,14 @@ const cfpSchema = z.object({
         url: z.string().url(),
       }),
     ),
-    rules: z.array(z.string().min(1)),
-  }),
-  aiPolicy: z.object({
-    heading: z.string().min(1),
-    badge: z.string().min(1),
-    summary: z.string().min(1),
-    points: z.array(z.string().min(1)),
+    rows: z.array(
+      z.object({
+        label: z.string().min(1),
+        value: z.string().min(1),
+      }),
+    ),
     policyLinkText: z.string().min(1),
     policyLinkUrl: z.string().url(),
-  }),
-  topicsHeading: z.string().min(1),
-  topics: z.array(z.string().min(1)),
-  reviewSection: z.object({
-    heading: z.string().min(1),
-    points: z.array(z.string().min(1)),
   }),
   postAcceptance: z.object({
     heading: z.string().min(1),

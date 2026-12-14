@@ -1,10 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Countdown from '../components/Countdown.tsx';
 import SubmissionSlot from '../components/SubmissionSlot.tsx';
 import { cfpData, renderInlineMarkdown, siteData } from '../lib/content';
 
 const isEmbedMode =
   cfpData.submission.status === 'embed' && Boolean(cfpData.submission.embedUrl);
+const directSubmitUrl =
+  cfpData.submission.status === 'external_link' ? cfpData.submission.externalUrl : '';
 ---
 
 <Layout
@@ -13,18 +16,29 @@ const isEmbedMode =
   currentPath="/cfp"
 >
   <header class="page-header dot-matrix">
-    <div class="wrap page-header-split">
-      <div>
-        <div class="kicker">{cfpData.kicker}</div>
-        <h1>{cfpData.heading}</h1>
-        <p class="lede">{cfpData.lede}</p>
+    <div class="wrap">
+      <div class="page-header-split">
+        <div>
+          <div class="kicker">{cfpData.kicker}</div>
+          <h1>{cfpData.heading}</h1>
+          <p class="lede">{cfpData.lede}</p>
+        </div>
+        <img
+          class="page-spot-art riso-art"
+          src="/assets/illustrations/riso-cfp.jpg"
+          alt="Risograph spot illustration of overlapping position papers, a fountain pen, and a magnifying glass"
+          width="1200"
+          height="896"
+        />
       </div>
-      <img
-        class="page-spot-art riso-art"
-        src="/assets/illustrations/riso-cfp.jpg"
-        alt="Risograph spot illustration of overlapping position papers, a fountain pen, and a magnifying glass"
-        width="1200"
-        height="896"
+
+      <Countdown
+        client:load
+        variant="hero"
+        deadlineIso={cfpData.deadlineIso}
+        deadlineLabel={cfpData.deadlineLabel}
+        ctaLabel={directSubmitUrl ? cfpData.submission.buttonLabel : undefined}
+        ctaUrl={directSubmitUrl || undefined}
       />
     </div>
   </header>
@@ -34,7 +48,7 @@ const isEmbedMode =
       <div class="cfp">
         <div class="cfp-main">
           <!-- Submission Tracks -->
-          <div class="cfp-block">
+          <div class="cfp-block" id="tracks">
             <h2 class="cfp-section-title">
               <span class="cfp-icon cfp-icon--indigo" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
@@ -59,11 +73,11 @@ const isEmbedMode =
               }
             </div>
 
-            <div class="cfp-prompt" set:html={renderInlineMarkdown(cfpData.submissionPrompt)} />
+            <p class="cfp-footnote" set:html={renderInlineMarkdown(cfpData.submissionPrompt)} />
           </div>
 
           <!-- Topics of Interest -->
-          <div class="cfp-block">
+          <div class="cfp-block" id="topics">
             <h2 class="cfp-section-title">
               <span class="cfp-icon cfp-icon--tangerine" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
@@ -75,19 +89,18 @@ const isEmbedMode =
             </ul>
           </div>
 
-          <!-- Formatting & Templates -->
-          <div class="cfp-block">
+          <!-- Submission Guidelines (Compact Key-Value Table + Templates) -->
+          <div class="cfp-block" id="guidelines">
             <h2 class="cfp-section-title">
               <span class="cfp-icon cfp-icon--blue" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="13" y1="8" x2="18" y2="8"/><line x1="13" y1="12" x2="18" y2="12"/><line x1="13" y1="16" x2="16" y2="16"/></svg>
               </span>
-              {cfpData.formatting.heading}
+              {cfpData.guidelines.heading}
             </h2>
-            <p set:html={renderInlineMarkdown(cfpData.formatting.summary)} />
 
             <div class="template-links">
               {
-                cfpData.formatting.templates.map((tpl) => (
+                cfpData.guidelines.templates.map((tpl) => (
                   <a
                     class="template-card"
                     href={tpl.url}
@@ -103,75 +116,44 @@ const isEmbedMode =
               }
             </div>
 
-            <ul class="cfp-list">
+            <dl class="guidelines-dl">
               {
-                cfpData.formatting.rules.map((rule) => (
-                  <li set:html={renderInlineMarkdown(rule)} />
+                cfpData.guidelines.rows.map((row) => (
+                  <div class="guidelines-row">
+                    <dt>{row.label}</dt>
+                    <dd set:html={renderInlineMarkdown(row.value)} />
+                  </div>
                 ))
               }
-            </ul>
-          </div>
+            </dl>
 
-          <!-- AI Usage & Provenance Disclosure -->
-          <div class="cfp-block cfp-ai-box">
-            <div class="cfp-ai-header">
-              <h2 class="cfp-section-title">
-                <span class="cfp-icon cfp-icon--green" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                </span>
-                {cfpData.aiPolicy.heading}
-              </h2>
-              <span class="cfp-pill">{cfpData.aiPolicy.badge}</span>
-            </div>
-            <p set:html={renderInlineMarkdown(cfpData.aiPolicy.summary)} />
-            <ul class="cfp-list">
-              {
-                cfpData.aiPolicy.points.map((point) => (
-                  <li set:html={renderInlineMarkdown(point)} />
-                ))
-              }
-            </ul>
-            <p class="cfp-ai-link">
-              <a href={cfpData.aiPolicy.policyLinkUrl} target="_blank" rel="noopener noreferrer">
-                {cfpData.aiPolicy.policyLinkText} ↗
-              </a>
-            </p>
-          </div>
-
-          <!-- Review, Selection & Archival Status -->
-          <div class="cfp-block">
-            <h2 class="cfp-section-title">
-              <span class="cfp-icon cfp-icon--coral" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              </span>
-              {cfpData.reviewSection.heading}
-            </h2>
-            <ul class="cfp-list">
-              {
-                cfpData.reviewSection.points.map((point) => (
-                  <li set:html={renderInlineMarkdown(point)} />
-                ))
-              }
-            </ul>
             <p class="cfp-conference-link">
-              Conference details:{' '}
+              References:{' '}
+              <a
+                href={cfpData.guidelines.policyLinkUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {cfpData.guidelines.policyLinkText} ↗
+              </a>
+              {' · '}
               <a href={siteData.conference.url} target="_blank" rel="noopener noreferrer">
                 {siteData.conference.name} ↗
               </a>
             </p>
           </div>
 
-          <!-- After Acceptance -->
-          <div class="cfp-block">
+          <!-- After Acceptance (Compact 3-card Grid) -->
+          <div class="cfp-block" id="after-acceptance">
             <h2 class="cfp-section-title">
               <span class="cfp-icon cfp-icon--gold" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
               </span>
               {cfpData.postAcceptance.heading}
             </h2>
-            <p set:html={renderInlineMarkdown(cfpData.postAcceptance.intro)} />
+            <p class="cfp-intro" set:html={renderInlineMarkdown(cfpData.postAcceptance.intro)} />
 
-            <div class="deliverables-list">
+            <div class="deliverables-grid">
               {
                 cfpData.postAcceptance.items.map((item) => (
                   <div class="deliverable-card">
@@ -185,11 +167,9 @@ const isEmbedMode =
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                         )}
                       </span>
-                      <div>
-                        <h3>{item.title}</h3>
-                        <span class="deliverable-badge">{item.badge}</span>
-                      </div>
+                      <span class="deliverable-badge">{item.badge}</span>
                     </div>
+                    <h3>{item.title}</h3>
                     <p set:html={renderInlineMarkdown(item.body)} />
                   </div>
                 ))
@@ -345,7 +325,7 @@ const isEmbedMode =
         ) : (
           <div class="callout" style="margin-top:20px">
             Notifications have not yet been sent. Check back after acceptance notifications to
-            browse accepted position papers, practice statements, posters, and optional interactive
+            browse accepted papers, practice statements, posters, and optional interactive
             artifacts.
           </div>
         )

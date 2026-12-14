@@ -132,32 +132,32 @@ pipeline:
     Problems upstream reach the person at the end of the pipeline. They decide
     whether someone sees provenance that is
 
-findings:
-  - title: Signals shift beliefs more than behavior
-    body: >-
-      Label design changes whether people believe content is AI-generated, but
-      has limited effects on engagement. Harm-based labels change sharing;
-      process labels barely do.
-  - title: Meaning depends on wording
-    body: >-
-      "AI-generated" reads as a claim about process; "manipulated" implies
-      intent to deceive. Effects vary across platform cultures and messaging
-      apps.
-  - title: Transparency has side effects
-    body: >-
-      Incomplete provenance lowers trust in authentic media, and labeling only
-      some fakes leaves people off guard for unlabeled ones.
-  - title: Signals are fallible and often absent
-    body: >-
-      Watermarks can be removed and metadata is routinely stripped. Missing
-      provenance must not read as "this is fake".
+themes:
+  heading: Four core workshop themes
+  items:
+    - title: End-to-end provenance interaction
+      body: >-
+        Bridging unseen technical signals (C2PA, watermarks, forensics) with
+        what people actually notice, understand, and act on.
+    - title: Missing & conflicting signals
+      body: >-
+        Metadata is routinely stripped and detectors disagree. Absence of
+        credentials must never read as proof of fabrication.
+    - title: Calibrated trust & action
+      body: >-
+        Moving past binary "AI / not AI" labels toward disclosures that support
+        informed sharing, verification, and reporting.
+    - title: Privacy, access & equity
+      body: >-
+        Designing provenance that works across abilities, devices, and
+        low-bandwidth contexts without exposing journalists or vulnerable sources.
 
 gallery:
   kicker: Provenance in the wild
   heading: Where people meet provenance
   lede: >-
-    The same evidence shows up in very different moments. These sketches mirror
-    the scenario packs participants will work with.
+    The same evidence lands in very different moments—from a fast social scroll
+    to a fact-checker's desk.
   scenarios:
     - id: social
       title: Social feed
@@ -179,24 +179,6 @@ gallery:
       description: >-
         Expert tools with conflicting signals under time pressure. How should
         disagreement be shown?
-  figures:
-    - src: /assets/fig1-pipeline.png
-      label: Figure 1.
-      caption: >-
-        The provenance pipeline. Technical venues focus on stages 1–3; this
-        workshop on the last mile (4–6).
-      alt: >-
-        Figure 1: the provenance pipeline from create, attest and distribute
-        (infrastructure) to surface, interpret and act (last mile), with valid,
-        partial, missing and conflicting states.
-    - src: /assets/fig2-activities.png
-      label: Figure 2.
-      caption: >-
-        How the three workshop activities connect, from journey maps to an
-        evaluation matrix.
-      alt: >-
-        Figure 2: three activities. A map the journey, B design the disclosure
-        across four states and four levels, C evaluate on six dimensions.
 
 questions:
   kicker: Goals

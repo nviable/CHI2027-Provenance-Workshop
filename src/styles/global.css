@@ -2088,14 +2088,228 @@ section.band-soft {
   padding-top: 14px;
 }
 
+.cfp-footnote {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------- Countdown (Compact Pill & CFP Hero Banner) ---------- */
+.countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: var(--radius-pill);
+  background: var(--tint-gold);
+  border: 1.5px solid rgba(219, 175, 54, 0.7);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.16s var(--ease-spring), border-color 0.16s ease;
+}
+
+.countdown-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.countdown-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--coral);
+  flex-shrink: 0;
+}
+
+.countdown-banner {
+  margin-top: 28px;
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.countdown-banner-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.countdown-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.countdown-units {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.countdown-unit {
+  min-width: 66px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--paper-soft);
+  border: 1.5px solid var(--line);
+  text-align: center;
+}
+
+.countdown-unit b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--indigo);
+}
+
+.countdown-unit span {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+}
+
+.countdown-closed {
+  margin: 0;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.countdown-banner-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.countdown-sublink {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.countdown-sublink:hover {
+  color: var(--indigo);
+}
+
+/* ---------- Homepage Themes Block ---------- */
+.themes-block {
+  margin-top: 38px;
+}
+
+.themes-heading {
+  font-size: 19px;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+
+/* ---------- Compact CFP Guidelines Table ---------- */
+.guidelines-dl {
+  margin: 16px 0 0;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.guidelines-row {
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  gap: 16px;
+  padding: 13px 18px;
+  border-bottom: 1px dashed var(--line);
+  align-items: baseline;
+}
+
+.guidelines-row:last-child {
+  border-bottom: 0;
+}
+
+.guidelines-row dt {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--indigo);
+}
+
+.guidelines-row dd {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+/* ---------- Compact 3-Column Post-Acceptance Grid ---------- */
+.deliverables-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.deliverables-grid .deliverable-card {
+  padding: 16px 18px;
+}
+
+.deliverables-grid .deliverable-head {
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.deliverables-grid .deliverable-card h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.deliverables-grid .deliverable-card p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 @media (max-width: 900px) {
   .cfp-sidebar {
     position: static;
   }
 
   .track-grid,
-  .template-links {
+  .template-links,
+  .deliverables-grid {
     grid-template-columns: 1fr;
+  }
+
+  .guidelines-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .countdown-banner-cta {
+    align-items: flex-start;
   }
 }
 
