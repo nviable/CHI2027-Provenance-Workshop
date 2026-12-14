@@ -175,15 +175,15 @@ dates:
 
 # Switch `status` to "external_link" or "embed" when submissions open.
 submission:
-  status: coming_soon
+  status: external_link
   heading: Submit your work
   description: >-
-    Submissions will be collected via Google Form (including a few brief
-    background questions to help us curate a balanced cohort). Once the form is
-    live, it will appear right here.
-  buttonLabel: Submission form (coming soon)
-  externalUrl: ""
-  # For status: "embed", paste an iframe-ready URL (e.g., Google Forms ".../viewform?embedded=true" or Tally embed URL).
+    Submit your PDF manuscript (and brief background questions to help us curate
+    a balanced cohort) via our Google Form. A Google account is required for PDF
+    upload; if you cannot use Google Forms, reach out via the Contact page.
+  buttonLabel: Open submission form
+  externalUrl: https://docs.google.com/forms/d/e/1FAIpQLSda2hAytvkZv1Hc0JEz_Doqr5bul5OUrm7AaM9c2feKmKZAeA/viewform
+  # Note: Google Forms with file-upload questions cannot be embedded in an iframe, so we link directly.
   embedUrl: ""
   embedTitle: CHI 2027 Provenance Workshop Submission Form
   embedHeight: 760
