@@ -1,10 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Countdown from '../components/Countdown.tsx';
 import ProvenanceDemo from '../components/ProvenanceDemo.tsx';
 import PipelineInteractive from '../components/PipelineInteractive.tsx';
-import FigureGallery from '../components/FigureGallery.tsx';
 import WildMockups from '../components/WildMockups.astro';
-import { homeData, renderInlineMarkdown, siteData } from '../lib/content';
+import { cfpData, homeData, renderInlineMarkdown, siteData } from '../lib/content';
 
 const factDotColors = ['#dc5847', '#f0983d', '#409268', '#3380d8'];
 ---
@@ -39,7 +39,13 @@ const factDotColors = ['#dc5847', '#f0983d', '#409268', '#3380d8'];
 
         <div class="btns">
           <a class="btn primary" href="/cfp">Call for participation →</a>
-          <a class="btn secondary" href="/programme">View programme</a>
+          <Countdown
+            client:load
+            variant="compact"
+            deadlineIso={cfpData.deadlineIso}
+            deadlineLabel={cfpData.deadlineLabel}
+          />
+          <a class="btn secondary" href="/programme">Programme</a>
           {
             siteData.proposalPdf.url ? (
               <a
@@ -113,18 +119,21 @@ const factDotColors = ['#dc5847', '#f0983d', '#409268', '#3380d8'];
         />
       </div>
 
-      <PipelineInteractive client:visible pipeline={homeData.pipeline} />
-
-      <div class="findings">
-        {
-          homeData.findings.map((finding) => (
-            <div class="finding">
-              <h3>{finding.title}</h3>
-              <p>{finding.body}</p>
-            </div>
-          ))
-        }
+      <div class="themes-block">
+        <h3 class="themes-heading">{homeData.themes.heading}</h3>
+        <div class="findings">
+          {
+            homeData.themes.items.map((theme) => (
+              <div class="finding">
+                <h3>{theme.title}</h3>
+                <p>{theme.body}</p>
+              </div>
+            ))
+          }
+        </div>
       </div>
+
+      <PipelineInteractive client:visible pipeline={homeData.pipeline} />
     </div>
   </section>
 
@@ -135,8 +144,6 @@ const factDotColors = ['#dc5847', '#f0983d', '#409268', '#3380d8'];
       <p class="lede" style="margin-top:14px">{homeData.gallery.lede}</p>
 
       <WildMockups scenarios={homeData.gallery.scenarios} />
-
-      <FigureGallery client:visible figures={homeData.gallery.figures} />
     </div>
   </section>
 
@@ -167,7 +174,7 @@ const factDotColors = ['#dc5847', '#f0983d', '#409268', '#3380d8'];
         {homeData.questions.privacyCallout.body}
       </div>
 
-      <h3 style="margin-top:48px;font-size:22px">{homeData.questions.outcomesHeading}</h3>
+      <h3 style="margin-top:44px;font-size:22px">{homeData.questions.outcomesHeading}</h3>
       <ol class="outcomes">
         {homeData.questions.outcomes.map((outcome) => <li>{outcome}</li>)}
       </ol>
@@ -179,8 +186,8 @@ const factDotColors = ['#dc5847', '#f0983d', '#409268', '#3380d8'];
       <div>
         <h2>Ready to participate?</h2>
         <p>
-          Explore the call for position papers and practice statements, or review the workshop
-          schedule.
+          Submit a position paper, early research work, or 1-page practice statement—or explore the
+          workshop schedule.
         </p>
       </div>
       <div class="btns">

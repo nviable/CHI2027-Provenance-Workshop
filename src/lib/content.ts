@@ -104,12 +104,15 @@ const homeSchema = z.object({
     ),
     summaryPrefix: z.string().min(1),
   }),
-  findings: z.array(
-    z.object({
-      title: z.string().min(1),
-      body: z.string().min(1),
-    }),
-  ),
+  themes: z.object({
+    heading: z.string().min(1),
+    items: z.array(
+      z.object({
+        title: z.string().min(1),
+        body: z.string().min(1),
+      }),
+    ),
+  }),
   gallery: z.object({
     kicker: z.string().min(1),
     heading: z.string().min(1),
@@ -119,14 +122,6 @@ const homeSchema = z.object({
         id: z.enum(['social', 'messaging', 'news', 'factcheck']),
         title: z.string().min(1),
         description: z.string().min(1),
-      }),
-    ),
-    figures: z.array(
-      z.object({
-        src: z.string().min(1),
-        label: z.string().min(1),
-        caption: z.string().min(1),
-        alt: z.string().min(1),
       }),
     ),
   }),
@@ -154,23 +149,69 @@ const cfpSchema = z.object({
   kicker: z.string().min(1),
   heading: z.string().min(1),
   lede: z.string().min(1),
+  deadlineIso: z.string().min(1),
+  deadlineLabel: z.string().min(1),
   formatsHeading: z.string().min(1),
+  formatsIntro: z.string().min(1),
   formats: z.array(
     z.object({
       title: z.string().min(1),
+      lengthBadge: z.string().min(1),
       description: z.string().min(1),
+      audience: z.string().optional(),
     }),
   ),
-  templateNote: z.object({
-    prefix: z.string(),
-    linkText: z.string().min(1),
-    linkUrl: z.string().url(),
-    suffix: z.string(),
-  }),
-  posterNote: z.string().min(1).optional(),
+  submissionPrompt: z.string().min(1),
   topicsHeading: z.string().min(1),
   topics: z.array(z.string().min(1)),
-  reviewPolicy: z.string().min(1),
+  guidelines: z.object({
+    heading: z.string().min(1),
+    templates: z.array(
+      z.object({
+        label: z.string().min(1),
+        detail: z.string().min(1),
+        url: z.string().url(),
+      }),
+    ),
+    rows: z.array(
+      z.object({
+        label: z.string().min(1),
+        value: z.string().min(1),
+      }),
+    ),
+    policyLinkText: z.string().min(1),
+    policyLinkUrl: z.string().url(),
+  }),
+  postAcceptance: z.object({
+    heading: z.string().min(1),
+    intro: z.string().min(1),
+    items: z.array(
+      z.object({
+        icon: z.enum(['poster', 'interactive', 'lightning']),
+        title: z.string().min(1),
+        badge: z.string().min(1),
+        body: z.string().min(1),
+      }),
+    ),
+  }),
+  discord: z.object({
+    heading: z.string().min(1),
+    description: z.string().min(1),
+    note: z.string().min(1),
+    buttonLabel: z.string().min(1),
+    inviteUrl: z.string().default(''),
+  }),
+  faqs: z.object({
+    kicker: z.string().min(1),
+    heading: z.string().min(1),
+    intro: z.string().min(1),
+    items: z.array(
+      z.object({
+        question: z.string().min(1),
+        answer: z.string().min(1),
+      }),
+    ),
+  }),
   datesHeading: z.string().min(1),
   datesTimezoneNote: z.string().min(1),
   dates: z.array(
@@ -200,6 +241,9 @@ const cfpSchema = z.object({
         authors: z.string().min(1),
         type: z.string().optional(),
         pdfUrl: z.string().optional(),
+        posterUrl: z.string().optional(),
+        slidesUrl: z.string().optional(),
+        interactiveUrl: z.string().optional(),
       }),
     ),
   }),
@@ -342,7 +386,7 @@ export type VenueResourcesData = z.infer<typeof venueResourcesSchema>;
 export type ContactData = z.infer<typeof contactSchema>;
 
 /**
- * Safely renders lightweight inline emphasis (**bold**, *italic*) from YAML strings
+ * Safely renders lightweight inline emphasis (**bold**, *italic*, `code`) from YAML strings
  * into HTML while escaping raw HTML characters first.
  */
 export function renderInlineMarkdown(text: string): string {
@@ -353,6 +397,7 @@ export function renderInlineMarkdown(text: string): string {
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
   return escaped
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>');
 }
