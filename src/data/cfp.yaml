@@ -135,7 +135,7 @@ dates:
     tba: false
   - label: Submission deadline
     date: 11 Feb 2027
-    tba: true
+    tba: false
   - label: Acceptance notification
     date: 25 Feb 2027
     tba: true
