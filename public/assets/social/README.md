@@ -14,4 +14,7 @@ Brand-consistent profile photos and banners for **Beyond the Provenance Pin (ACM
 | `linkedin-four-states-square.png` | LinkedIn Feed Square | `1080 × 1080` px | Provocation card featuring the 4 provenance states (`✓`, `◐`, `○`, `≠`) |
 | `linkedin-pittsburgh-portrait.png` | LinkedIn Mobile-First Portrait | `1080 × 1350` px | `4:5` poster with Pittsburgh skyline risograph & deadline highlight |
 | `linkedin-workshop-dark-landscape.png` | LinkedIn High-Contrast Landscape | `1200 × 627` px | Dark-ink navy variant highlighting the hands-on workshop format |
+| `linkedin-carousel-option1-made-with-ai.pdf` | LinkedIn Carousel PDF (5 slides) | `1080 × 1080` px | Option 1: 2024 *"Made with AI"* label-failure story → 4 states → 6-stage pipeline → submissions → closing CTA |
+| `linkedin-carousel-option2-viral-spread.pdf` | LinkedIn Carousel PDF (6 slides) | `1080 × 1080` px | Option 2: 2023 viral image story → 4 hops → 4 states → equity/safety → submissions → closing CTA |
+| `linkedin-carousel-option3-privacy-paradox.pdf` | LinkedIn Carousel PDF (5 slides) | `1080 × 1080` px | Option 3: Privacy paradox (why journalists strip metadata) → 4 states → 5 RQs → submissions → closing CTA |
 
