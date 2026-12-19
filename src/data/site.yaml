@@ -36,7 +36,8 @@ facts:
   - label: Format
     value: In person · 25–40 participants
   - label: Submissions
-    value: Position papers, practice statements & posters
+    value: Position papers & early research, practice statements
+    note: posters post-acceptance
 
 leadContact:
   name: Dilrukshi Gamage

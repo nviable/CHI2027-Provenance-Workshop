@@ -5,8 +5,9 @@
 kicker: Venue & Resources
 heading: Pittsburgh & reading list
 lede: >-
-  Practical details for attending in Pittsburgh or contributing remotely,
-  accessibility commitments, and foundational readings on content provenance.
+  Practical details for attending in Pittsburgh, connecting through the open
+  Community Discord, accessibility commitments, and foundational readings on
+  content provenance.
 
 venue:
   kicker: Venue
@@ -25,9 +26,10 @@ venue:
       build bridges between provenance infrastructure and the people who meet
       it.
     - >-
-      Can't travel? Accepted authors can contribute before CHI with short
-      videos or slides, and everyone is welcome at the open online synthesis
-      session afterwards.
+      Per CHI 2027 policy, the workshop itself is in-person only. Can't travel
+      to Pittsburgh? Interested researchers and practitioners are warmly welcome
+      to join our open Community Discord for broader participation, and to
+      browse the public Accepted Works Archive and post-workshop report.
   accessibilityHeading: Accessibility
   accessibilityItems:
     - Templates are screen-readable and shared in advance.
