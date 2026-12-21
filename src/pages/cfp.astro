@@ -1,9 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Countdown from '../components/Countdown.tsx';
+import JourneyStrip from '../components/JourneyStrip.tsx';
 import SubmissionSlot from '../components/SubmissionSlot.tsx';
 import { cfpData, renderInlineMarkdown, siteData } from '../lib/content';
+import { getJourneyPhases } from '../lib/journey';
 
+const journeyPhases = getJourneyPhases();
 const isEmbedMode =
   cfpData.submission.status === 'embed' && Boolean(cfpData.submission.embedUrl);
 const directSubmitUrl =
@@ -42,6 +45,8 @@ const directSubmitUrl =
       />
     </div>
   </header>
+
+  <JourneyStrip client:load currentPage="cfp" phases={journeyPhases} />
 
   <section>
     <div class="wrap">

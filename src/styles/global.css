@@ -2578,11 +2578,193 @@ table.schedule-table tr.brk {
   color: var(--valid);
 }
 
+/* ---------- Cross-Page Sticky Journey Strip ---------- */
+.journey-strip {
+  position: sticky;
+  top: var(--journey-top, 106px);
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1.5px solid var(--line);
+}
+
+.journey-strip-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 9px;
+  padding-bottom: 9px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.journey-strip-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.journey-phase-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.journey-arrow {
+  color: var(--muted);
+  font-size: 13px;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.journey-phase.is-local {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.journey-phase-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+  margin-right: 2px;
+}
+
+.journey-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.journey-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.journey-pill {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.14s var(--ease-spring), border-color 0.14s ease,
+    background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.journey-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.journey-pill.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+  box-shadow: 0 2px 0 rgba(20, 20, 28, 0.25);
+}
+
+.journey-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1.5px dashed var(--line-strong);
+  background: var(--bg-soft, #f7f4ee);
+  color: var(--ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.journey-jump:hover {
+  border-style: solid;
+  border-color: var(--indigo);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.journey-jump-arrow {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+#tracks,
+#guidelines,
+#after-acceptance,
+#accepted-papers,
+#schedule,
+#speakers,
+#act-a,
+#act-b,
+#act-c {
+  scroll-margin-top: calc(var(--header-offset, 106px) + 64px);
+}
+
 /* ---------- Organizers ---------- */
+.organizer-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.sort-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+}
+
+.sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 700 12.5px var(--font-display);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.sort-btn:hover {
+  color: var(--ink);
+  background: var(--bg-soft, #f3efe6);
+}
+
+.sort-btn[aria-pressed='true'] {
+  background: var(--ink);
+  color: #ffffff;
 }
 
 .filter-btn {

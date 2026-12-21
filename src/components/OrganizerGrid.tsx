@@ -71,46 +71,155 @@ function OrganizerCard({ person, index }: { person: OrganizerPerson; index: numb
   );
 }
 
+type SortMode = 'default' | 'az' | 'shuffle';
+
+function shuffleList<T>(items: T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 export default function OrganizerGrid({ people }: OrganizerGridProps) {
   const [selectedCommittee, setSelectedCommittee] = useState<string>('All');
+  const [sortMode, setSortMode] = useState<SortMode>('default');
+  const [shuffledOrder, setShuffledOrder] = useState<string[]>([]);
+
+  const colorIndexByName = useMemo(() => {
+    const map = new Map<string, number>();
+    people.forEach((p, idx) => map.set(p.name, idx));
+    return map;
+  }, [people]);
 
   const committees = useMemo(() => {
     const unique = Array.from(new Set(people.map((p) => p.committee)));
     return ['All', ...unique];
   }, [people]);
 
-  const filtered = useMemo(() => {
-    if (selectedCommittee === 'All') return people;
-    return people.filter((p) => p.committee === selectedCommittee);
-  }, [people, selectedCommittee]);
+  const displayed = useMemo(() => {
+    const base =
+      selectedCommittee === 'All'
+        ? people
+        : people.filter((p) => p.committee === selectedCommittee);
+
+    if (sortMode === 'az') {
+      return [...base].sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    if (sortMode === 'shuffle' && shuffledOrder.length > 0) {
+      const rank = new Map(shuffledOrder.map((name, idx) => [name, idx]));
+      return [...base].sort((a, b) => (rank.get(a.name) ?? 0) - (rank.get(b.name) ?? 0));
+    }
+
+    return base;
+  }, [people, selectedCommittee, sortMode, shuffledOrder]);
+
+  function handleShuffle() {
+    setShuffledOrder(shuffleList(people.map((p) => p.name)));
+    setSortMode('shuffle');
+  }
 
   return (
     <div>
-      {committees.length > 2 ? (
-        <div className="filter-bar" role="group" aria-label="Filter organizers by committee">
-          {committees.map((committee) => {
-            const count =
-              committee === 'All'
-                ? people.length
-                : people.filter((p) => p.committee === committee).length;
-            return (
-              <button
-                key={committee}
-                type="button"
-                className="filter-btn"
-                aria-pressed={selectedCommittee === committee}
-                onClick={() => setSelectedCommittee(committee)}
-              >
-                {committee} ({count})
-              </button>
-            );
-          })}
-        </div>
-      ) : null}
+      <div className="organizer-toolbar">
+        {committees.length > 2 ? (
+          <div className="filter-bar" role="group" aria-label="Filter organizers by committee">
+            {committees.map((committee) => {
+              const count =
+                committee === 'All'
+                  ? people.length
+                  : people.filter((p) => p.committee === committee).length;
+              return (
+                <button
+                  key={committee}
+                  type="button"
+                  className="filter-btn"
+                  aria-pressed={selectedCommittee === committee}
+                  onClick={() => setSelectedCommittee(committee)}
+                >
+                  {committee} ({count})
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <div />
+        )}
 
-      <div className="people">
-        {filtered.map((person, index) => (
-          <OrganizerCard key={person.name} person={person} index={index} />
+        <div className="sort-bar" role="group" aria-label="Sort organizers">
+          <button
+            type="button"
+            className="sort-btn"
+            aria-pressed={sortMode === 'default'}
+            onClick={() => setSortMode('default')}
+            title="Default order"
+          >
+            Default
+          </button>
+          <button
+            type="button"
+            className="sort-btn"
+            aria-pressed={sortMode === 'az'}
+            onClick={() => setSortMode('az')}
+            title="Sort alphabetically A–Z"
+          >
+            <svg
+              viewBox="0 0 20 20"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 14V4" />
+              <path d="M2.5 11.5L5 14l2.5-2.5" />
+              <path d="M11 6h6" />
+              <path d="M11 10h4.5" />
+              <path d="M11 14h3" />
+            </svg>
+            A–Z
+          </button>
+          <button
+            type="button"
+            className="sort-btn"
+            aria-pressed={sortMode === 'shuffle'}
+            onClick={handleShuffle}
+            title="Shuffle order randomly"
+          >
+            <svg
+              viewBox="0 0 20 20"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 3h2.5v2.5" />
+              <path d="M3 15l4.5-4.5" />
+              <path d="M17.5 3L11 9.5" />
+              <path d="M15 17h2.5v-2.5" />
+              <path d="M3 5l14.5 12" />
+            </svg>
+            Shuffle
+          </button>
+        </div>
+      </div>
+
+      <div className="people" aria-live="polite">
+        {displayed.map((person) => (
+          <OrganizerCard
+            key={person.name}
+            person={person}
+            index={colorIndexByName.get(person.name) ?? 0}
+          />
         ))}
       </div>
     </div>
