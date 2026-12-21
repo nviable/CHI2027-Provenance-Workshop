@@ -97,7 +97,11 @@ export default function JourneyStrip({ currentPage, phases }: JourneyStripProps)
           const isLocal = phase.page === currentPage;
 
           return (
-            <div className="journey-phase-wrap" key={phase.id}>
+            <div
+              className="journey-phase-wrap"
+              key={phase.id}
+              style={{ '--phase-color': phase.color } as CSSProperties}
+            >
               {idx > 0 ? (
                 <span className="journey-arrow" aria-hidden="true">
                   →

@@ -2583,17 +2583,18 @@ table.schedule-table tr.brk {
   position: sticky;
   top: var(--journey-top, 106px);
   z-index: 30;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
   border-bottom: 1.5px solid var(--line);
 }
 
 .journey-strip-inner {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-top: 9px;
-  padding-bottom: 9px;
+  align-items: stretch;
+  gap: 0;
+  min-height: 44px;
+  padding-top: 0;
+  padding-bottom: 0;
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
@@ -2605,35 +2606,39 @@ table.schedule-table tr.brk {
 
 .journey-phase-wrap {
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  align-items: stretch;
   flex-shrink: 0;
 }
 
 .journey-arrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
   color: var(--muted);
   font-size: 13px;
   flex-shrink: 0;
   user-select: none;
+  border-right: 1px solid var(--line);
+  background: var(--bg-soft, #f7f4ee);
 }
 
 .journey-phase.is-local {
   display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  align-items: stretch;
 }
 
 .journey-phase-label {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  padding: 0 14px;
   font-family: var(--font-display);
   font-size: 12.5px;
   font-weight: 800;
   letter-spacing: -0.01em;
   color: var(--ink);
   white-space: nowrap;
-  margin-right: 2px;
+  border-right: 1px solid var(--line);
 }
 
 .journey-dot {
@@ -2645,36 +2650,39 @@ table.schedule-table tr.brk {
 
 .journey-pills {
   display: inline-flex;
-  align-items: center;
-  gap: 5px;
+  align-items: stretch;
 }
 
 .journey-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-display);
-  font-size: 12.5px;
-  font-weight: 700;
-  padding: 5px 11px;
-  border-radius: var(--radius-pill);
-  border: 1.5px solid var(--line-strong);
-  background: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 15px;
+  border-radius: 0;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 3px solid transparent;
+  background: transparent;
   color: var(--ink-2);
   text-decoration: none;
   white-space: nowrap;
-  transition: transform 0.14s var(--ease-spring), border-color 0.14s ease,
-    background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+  transition: background-color 0.14s ease, color 0.14s ease, border-bottom-color 0.14s ease;
 }
 
 .journey-pill:hover {
-  transform: translateY(-1px);
-  border-color: var(--ink);
+  background: var(--paper);
   color: var(--ink);
+  border-bottom-color: var(--line-strong);
 }
 
 .journey-pill.is-active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #ffffff;
-  box-shadow: 0 2px 0 rgba(20, 20, 28, 0.25);
+  font-weight: 800;
+  background: var(--bg-soft, #f7f4ee);
+  color: var(--ink);
+  border-bottom-color: var(--phase-color, var(--ink));
 }
 
 .journey-jump {
@@ -2684,26 +2692,59 @@ table.schedule-table tr.brk {
   font-family: var(--font-display);
   font-size: 12.5px;
   font-weight: 700;
-  padding: 5px 11px;
-  border-radius: var(--radius-pill);
-  border: 1.5px dashed var(--line-strong);
-  background: var(--bg-soft, #f7f4ee);
+  padding: 10px 15px;
+  border-radius: 0;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 3px solid transparent;
+  background: transparent;
   color: var(--ink-2);
   text-decoration: none;
   white-space: nowrap;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-bottom-color 0.15s ease;
 }
 
 .journey-jump:hover {
-  border-style: solid;
-  border-color: var(--indigo);
-  background: var(--surface);
+  background: var(--paper);
   color: var(--ink);
+  border-bottom-color: var(--phase-color, var(--indigo));
 }
 
 .journey-jump-arrow {
   font-size: 12px;
   opacity: 0.75;
+}
+
+.journey-phase-wrap:last-child .journey-jump,
+.journey-phase-wrap:last-child .journey-pill:last-child {
+  border-right: 0;
+}
+
+@media (max-width: 620px) {
+  .journey-strip-inner {
+    padding-left: 0;
+    padding-right: 0;
+    max-width: none;
+    min-height: 46px;
+  }
+
+  .journey-phase-label {
+    padding: 0 14px 0 18px;
+  }
+
+  .journey-pill,
+  .journey-jump {
+    padding: 12px 15px;
+  }
+
+  .journey-phase-wrap:first-child .journey-jump {
+    padding-left: 18px;
+  }
+
+  .journey-phase-wrap:last-child .journey-jump,
+  .journey-phase-wrap:last-child .journey-pill:last-child {
+    padding-right: 18px;
+  }
 }
 
 #tracks,
