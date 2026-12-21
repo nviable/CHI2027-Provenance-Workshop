@@ -1,6 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import JourneyStrip from '../components/JourneyStrip.tsx';
 import { programmeData, renderInlineMarkdown } from '../lib/content';
+import { getJourneyPhases } from '../lib/journey';
+
+const journeyPhases = getJourneyPhases();
 ---
 
 <Layout
@@ -24,6 +28,8 @@ import { programmeData, renderInlineMarkdown } from '../lib/content';
       />
     </div>
   </header>
+
+  <JourneyStrip client:load currentPage="programme" phases={journeyPhases} />
 
   <section id="schedule">
     <div class="wrap">
@@ -107,7 +113,7 @@ import { programmeData, renderInlineMarkdown } from '../lib/content';
                   →
                 </div>
               ) : null}
-              <article class="act-card">
+              <article id={`act-${activity.letter.toLowerCase()}`} class="act-card">
                 <div class="letter">{activity.letter}</div>
                 <h3>{activity.title}</h3>
                 <p set:html={renderInlineMarkdown(activity.description)} />
