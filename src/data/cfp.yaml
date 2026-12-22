@@ -145,6 +145,9 @@ dates:
   - label: Posters & companions due
     date: 23 Apr 2027
     tba: true
+  - label: Pre-workshop materials shared
+    date: Early May 2027
+    tba: true
   - label: Workshop at CHI 2027
     date: 10–14 May 2027
     tba: true
@@ -262,6 +265,23 @@ faqs:
         cannot attend in person, you are still welcome to join our open
         Community Discord and browse the public Accepted Works Archive and
         post-workshop report.
+    - question: Do I need a technical or cryptography background, or a working prototype, to participate?
+      answer: >-
+        **No.** The workshop is designed for both technical and non-technical
+        participants—including designers, journalists, fact-checkers, policy
+        researchers, civil society practitioners, and accessibility experts. No
+        coding, cryptography expertise, or working prototype is required. Our
+        hands-on activities use plain-language scenario packs, sketches, and
+        shared boards.
+    - question: Is there a separate workshop fee?
+      answer: >-
+        There is **no submission fee**, and we do not charge a separate
+        workshop fee on top of conference registration. However, like all CHI
+        workshops, every in-person attendee (including accepted authors and
+        organizers) must register for **ACM CHI 2027**. We are not able to offer
+        fee waivers directly—check the official CHI 2027 website for
+        registration rates, and note that students may apply for the CHI 2027
+        Student Volunteer (SV) program to waive conference registration.
     - question: Who can join the Community Discord?
       answer: >-
         **Anyone** interested in human-centered content provenance is welcome to

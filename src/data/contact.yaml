@@ -9,8 +9,8 @@ kicker: Contact
 heading: Get in touch with the organizers
 lede: >-
   Questions about submissions, accessibility accommodations, the Community
-  Discord, or invited talks? Send a message below and our Cloudflare Worker
-  will forward it to the organizing committee.
+  Discord, or invited talks? Send a message below and the form will forward it
+  to the organizing committee.
 
 topics:
   - Submissions & Call for Participation
