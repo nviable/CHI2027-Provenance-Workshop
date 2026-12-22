@@ -181,6 +181,26 @@ faqs:
         directions. Completed evaluations are not required, and because the
         workshop is non-archival, you can gather feedback in Pittsburgh and
         still submit your finished study to archival venues later.
+    - question: Can I submit work that has already been published elsewhere?
+      answer: >-
+        **Yes, with a few caveats.** Because this workshop is **non-archival**,
+        we welcome submissions based on work published **within the last year**
+        that is directly relevant to human-centered content provenance. Please
+        cite the original publication and adapt your submission to fit the
+        workshop format (e.g., 2–4 pages), highlighting the design, evaluation,
+        or discussion question you want to explore with participants in
+        Pittsburgh. You are also responsible for ensuring you have permission to
+        share any adapted PDF or poster in our online Accepted Works Archive.
+    - question: Are purely technical detection or watermarking papers in scope?
+      answer: >-
+        **No—submissions must engage with human, design, or societal
+        dimensions.** We are not accepting work focused solely on developing or
+        benchmarking novel manipulation/generation detection models or
+        computer-vision watermarking techniques. If your research involves
+        detection or watermarking, it is a great fit **when framed around people
+        and real-world impact**—for example, how users interpret and act on
+        provenance signals, usability or accessibility challenges, deployment
+        tensions, or privacy and safety risks.
     - question: Do references, the AI Usage section, or appendices count toward the page limit?
       answer: >-
         **No.** References, the required AI Usage & Provenance Disclosure
